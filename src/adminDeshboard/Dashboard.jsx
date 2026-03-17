@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import FestivalCategory from "./adminSection/FestivalCategory/FestivalCategory";
 import FestivalProducts from "./adminSection/festivalProductsTab/FestivalProducts";
 import BulkOrderDetail from "../adminDeshboard/BulkOrderDetail";
+import AdminProfileCard from "./adminSection/profileTab/AdminProfileCard"
 
 
 
@@ -48,6 +49,8 @@ function Dashboard() {
         return <FestivalProducts />;
         case 'Bulk Orders':
         return <BulkOrderDetail />;
+        case 'Profile':
+        return <AdminProfileCard />;
       default:
         return <div className="p-8 bg-gray-50"><h1 className="text-3xl font-bold text-[#833ab4]">Other1</h1><p className="text-gray-600">This is the other1 content.</p></div>; // Fallback to Home
     }

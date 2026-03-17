@@ -16,8 +16,8 @@ axiosInstance.interceptors.request.use(
     const path = window.location.pathname;
     let token = null;
 
-    if (path.startsWith("/st-admin-dashboard")) {
-      token = localStorage.getItem("stAdminToken");
+    if (path.startsWith("/admin-dashboard")) {
+      token = localStorage.getItem("festivalAdminToken");
     }
 
     if (token) {

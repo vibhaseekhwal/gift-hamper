@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link , useNavigate} from "react-router-dom";
 import { ShoppingCart, User } from "lucide-react";
 import { getVisibleCategories } from "../api/categoryRoute";
 
@@ -26,13 +26,25 @@ const NavItem = ({ children, to }) => {
   );
 };
 
-export default function Navbar() {
+export default function Navbar({ openAuthModal }) {
 
   const [categories, setCategories] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
+  const navigate = useNavigate();
+  // ✅ USER ICON CLICK
+  const handleUserClick = () => {
+    const token = localStorage.getItem("userToken");
+
+    if (token) {
+      navigate("/user-account");
+    } else {
+      openAuthModal();
+    }
+  };
 
   useEffect(() => {
+
     const fetchCategories = async () => {
       try {
         const data = await getVisibleCategories();
@@ -41,7 +53,9 @@ export default function Navbar() {
         console.error("Category Fetch Error:", error);
       }
     };
+
     fetchCategories();
+
   }, []);
 
   const menuItems = [
@@ -57,7 +71,7 @@ export default function Navbar() {
       <div className="w-full border-t-2 border-dotted border-black"></div>
 
       {/* ================= TOP BAR ================= */}
-      <div className="bg-white px-5 md:px-12 py-1.5 flex items-center justify-between border-b">
+      <div className="relative z-[999] bg-white  px-5 md:px-12 py-1.5 flex items-center justify-between border-b">
 
         {/* Mobile Logo */}
         <Link to="/" className="text-xl font-semibold md:hidden">
@@ -165,9 +179,12 @@ export default function Navbar() {
               0
             </span>
           </Link>
-          <Link to="/login" className="hover:text-pink-600 transition">
-            <User size={20} />
-          </Link>
+        <button
+  onClick={handleUserClick}
+  className="hover:text-pink-600 transition"
+>
+  <User size={20} />
+</button>
         </div>
 
         {/* Mobile Hamburger */}

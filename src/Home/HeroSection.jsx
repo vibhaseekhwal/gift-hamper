@@ -86,47 +86,13 @@ const HeroSaction = () => {
         ))}
       </Swiper>
 
-      <style jsx global>{`
-        .swiper-button-next, .swiper-button-prev { color: rgba(255,255,255,0.4) !important; transform: scale(0.4); }
-        .swiper-pagination-bullet-active { background: white !important; }
-
-        .swiper-slide-active .animate-slide-right {
-          animation: slideIn 0.8s ease-out forwards;
-        }
-
-        @keyframes slideIn {
-          0% { opacity: 0; transform: translateY(20px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Subtitle: Depth Snap Animation */
-        .swiper-slide-active .animate-depth-snap {
-          animation: depthSnap 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-          animation-delay: 0.6s;
-        }
-
-        @keyframes depthSnap {
-          0% { 
-            opacity: 0; 
-            transform: scale(1.5); /* Start close */
-            filter: blur(5px);
-          }
-          50% { 
-            opacity: 0.5; 
-            transform: scale(0.8); /* Go Deep (Chhota ho gaya) */
-            filter: blur(2px);
-          }
-          100% { 
-            opacity: 1; 
-            transform: scale(1); /* Back to Normal */
-            filter: blur(0);
-          }
-        }
-
-        .animate-slide-right, .animate-depth-snap {
-          opacity: 0;
-        }
-      `}</style>
+      <style>
+  {`
+   .some-class {
+     color:red;
+   }
+  `}
+</style>
     </div>
   );
 };

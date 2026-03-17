@@ -6,6 +6,8 @@ const menuItems = [
   { label: 'Festival Category', icon: FiHome },
    { label: 'Festival Products', icon: FiPackage },
    { label: 'Bulk Orders', icon: FiPackage },
+   { label: 'Profile', icon: FiUser },
+
 
 ];
 
